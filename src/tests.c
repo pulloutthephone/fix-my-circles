@@ -15,7 +15,7 @@ typedef struct
   char *content;
 } display;
 
-display
+static display
 init_display (size_t rows, size_t cols)
 {
   display disp = { .rows    = rows,
@@ -24,7 +24,7 @@ init_display (size_t rows, size_t cols)
   return disp;
 }
 
-void
+static void
 clear_display (display *disp)
 {
   char *p = disp->content;
@@ -37,14 +37,16 @@ clear_display (display *disp)
   *p = '\0';
 }
 
-void
+/*
+static void
 show (display *disp)
 { // Debug function.
   for (char *p = disp->content; *p; p++)
     putchar (*p);
 }
+*/
 
-void
+static void
 destroy_display (display *disp)
 {
   free (disp->content);
@@ -53,7 +55,7 @@ destroy_display (display *disp)
 
 typedef long coord;
 
-coord
+static coord
 clamp_coord (coord v, coord lo, coord hi)
 {
   return (v < lo ? lo : (v > hi ? hi : v));
@@ -74,7 +76,7 @@ typedef struct
 
 #define DRAW_CHEESE(disp, circ) draw_circle ((disp), (circ), '#')
 #define DRAW_HOLE(disp, circ)   draw_circle ((disp), (circ), ' ')
-void
+static void
 draw_circle (display *disp, circle *circ, char c)
 {
   coord x  = circ->pos.x;
@@ -109,7 +111,7 @@ draw_circle (display *disp, circle *circ, char c)
     }
 }
 
-void
+static void
 swiss_cheese (display *disp, circle *circ, size_t n_holes)
 {
   coord x  = circ->pos.x;
@@ -139,7 +141,7 @@ swiss_cheese (display *disp, circle *circ, size_t n_holes)
     }
 }
 
-void
+static void
 random_tester (display *disp)
 {
   clear_display (disp);
@@ -188,7 +190,7 @@ Test (circle, random_tests)
   destroy_display (&disp);
 }
 
-void
+static void
 fix_tester (const char *input, const char *expected)
 {
   char content[strlen (input) + 1];
